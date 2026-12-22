@@ -172,7 +172,7 @@ To run the tests on their own:
 python -m unittest discover -s tests
 ```
 
-**Python 3.10+ required.** Tested on Python 3.14.
+**Python 3.11+ required.** Tested on Python 3.14.
 
 `saml.ico` is committed; `python gen_icon.py` regenerates it. `python scripts/screenshots.py` regenerates the README screenshots from made-up sample data without starting the proxy or touching any system setting.
 

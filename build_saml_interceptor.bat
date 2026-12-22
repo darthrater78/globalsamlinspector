@@ -17,7 +17,7 @@ if not defined PY (
     if exist "!_C!" set PY="!_C!"
 )
 if not defined PY (
-    echo [ERROR] Python not found. Install Python 3.10+ from https://python.org
+    echo [ERROR] Python not found. Install Python 3.11+ from https://python.org
     %PAUSE% & exit /b 1
 )
 for /f "tokens=*" %%v in ('!PY! --version 2^>^&1') do echo [+] %%v
@@ -91,7 +91,10 @@ echo [+] Security scan clean
 :: ── Dependency audit (pip-audit) ─────────────────────────────────────────────
 echo.
 echo [*] Auditing dependencies...
-!PY! -m pip_audit -r requirements.txt
+:: CVE-2026-137940 (Pillow ImageMath crash, medium) has no fixed release yet, and
+:: nothing here uses ImageMath. Drop the ignore and bump pillow once a release
+:: newer than 13.0.0 ships.
+!PY! -m pip_audit -r requirements.txt --ignore-vuln CVE-2026-137940
 if errorlevel 1 ( echo [ERROR] pip-audit reported vulnerable dependencies. & %PAUSE% & exit /b 1 )
 echo [+] Dependencies have no known vulnerabilities
 
