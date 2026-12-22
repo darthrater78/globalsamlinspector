@@ -1,5 +1,5 @@
 # Runtime dependency
-cryptography==50.0.2
+cryptography==51.0.1
 
 # Build dependencies (not needed to run the script directly)
 pillow==13.0.0
